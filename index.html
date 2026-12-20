@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>語言怪物 — 台法語言挑戰賽｜Défi Linguistique Taïwan–France</title>
+  <meta name="description" content="台語、台式英文、文化直覺——誰才是真正的語言怪物？兩大主題關卡、22 道現場挑戰，先來試玩 3 道不暴雷暖身題！" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="語言怪物 — 台法語言挑戰賽" />
+  <meta property="og:description" content="台語、台式英文、文化直覺大對決！兩大關卡 22 道現場挑戰，點開搶先試玩 3 道不暴雷體驗題。" />
+  <meta property="og:url" content="https://tsungyuan.github.io/language-monster/" />
+  <meta property="og:image" content="https://tsungyuan.github.io/language-monster/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="語言怪物 — 台法語言挑戰賽" />
+  <meta name="twitter:description" content="台語、台式英文、文化直覺大對決！搶先試玩 3 道不暴雷暖身題。" />
+  <meta name="twitter:image" content="https://tsungyuan.github.io/language-monster/assets/og-cover.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1518'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%235CE8BE' font-family='sans-serif' font-weight='900'%3E%E8%AA%9E%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-backdrop" aria-hidden="true"></div>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="studio-vignette" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <!-- Minimal Sticky Navigation -->
+    <header class="top-nav">
+      <div class="container nav-inner">
+        <a href="#top" class="nav-brand">
+          <img class="nav-brand-img" src="assets/mascot.png" alt="語言怪物頭像" />
+          <span data-i18n="navBrand">語言怪物</span>
+        </a>
+
+        <nav class="nav-links" aria-label="頁面導覽">
+          <a href="#rounds" class="nav-link" data-i18n="navRounds">兩大關卡</a>
+          <a href="#teaser" class="nav-link" data-i18n="navTeaser">搶先試玩</a>
+          <a href="#highlights" class="nav-link" data-i18n="navHighlights">現場亮點</a>
+        </nav>
+
+        <div class="nav-controls">
+          <button id="btn-lang" class="pill-btn" type="button" aria-label="切換中文或法文">FR</button>
+          <button id="btn-motion" class="pill-btn is-active" type="button" data-i18n-aria="motionToggle" title="背景動態開關">動態</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-visual">
+            <img class="hero-mascot" src="assets/mascot.png" alt="語言怪物雙面主視覺" />
+            <img class="hero-logo" src="assets/logo.png" alt="語言怪物 台法語言挑戰賽" />
+          </div>
+
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="heroTitle">台語、台式英文、文化直覺——誰才是真正的語言怪物？</h1>
+            <p class="hero-desc" data-i18n="heroDesc">一場把台灣街頭諧音梗、道地台語與影劇神直譯搬上大螢幕的雙語綜藝對決。台法隊伍正面交鋒，笑點與冷知識滿滿！</p>
+            <div class="hero-actions">
+              <a href="#teaser" class="btn btn-primary" data-i18n="heroCtaPrimary">立即試玩體驗題 ↓</a>
+              <a href="#rounds" class="btn btn-secondary" data-i18n="heroCtaSecondary">搶先看兩大關卡</a>
+            </div>
+          </div>
+
+          <div class="hero-metrics" aria-label="活動規模">
+            <div class="metric-item">
+              <span class="metric-val">02</span>
+              <span class="metric-label" data-i18n="metricRounds">主題關卡</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">22</span>
+              <span class="metric-label" data-i18n="metricChallenges">道現場挑戰</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">TW × FR</span>
+              <span class="metric-label" data-i18n="metricDuel">台法文化對決</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Two Rounds Preview (Spoiler-free) -->
+      <section id="rounds" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-i18n="roundsEyebrow">TWO ROUNDS · 100% 零暴雷</span>
+            <h2 class="section-title" data-i18n="roundsTitle">兩大主題關卡搶先看</h2>
+            <p class="section-desc" data-i18n="roundsDesc">正式題庫全程保密到開場那一刻！先看看這場語言生存戰會怎麼考驗大家。</p>
+          </div>
+
+          <div class="rounds-grid">
+            <!-- Round 1 -->
+            <article class="round-preview">
+              <div class="round-head">
+                <span class="round-code">ROUND 01</span>
+                <span class="round-badge" data-i18n="r1Count">11 道關卡</span>
+              </div>
+              <h3 class="round-title" data-i18n="r1Title">挖洗逮丸郎</h3>
+              <p class="round-fr">Je suis Taïwanais !</p>
+              <p class="round-desc" data-i18n="r1Desc">身為專業逮丸郎，不會講台語，也要聽得懂台語吧！從動物名詞到經典影音，層層考驗生活直覺。</p>
+              <ul class="round-list">
+                <li>
+                  <span class="round-list-name" data-i18n="r1p1Name">台語腦力選擇題</span>
+                  <span class="round-list-desc" data-i18n="r1p1Desc">漢字＋台羅拼音四選一</span>
+                </li>
+                <li>
+                  <span class="round-list-name" data-i18n="r1p2Name">生活俚語簡答題</span>
+                  <span class="round-list-desc" data-i18n="r1p2Desc">無選項提示，憑直覺搶答</span>
+                </li>
+                <li>
+                  <span class="round-list-name" data-i18n="r1p3Name">經典影音聽力戰</span>
+                  <span class="round-list-desc" data-i18n="r1p3Desc">對嘴、美食聽寫與歌詞翻牌</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Round 2 -->
+            <article class="round-preview">
+              <div class="round-head">
+                <span class="round-code gold">ROUND 02</span>
+                <span class="round-badge" data-i18n="r2Count">11 道關卡</span>
+              </div>
+              <h3 class="round-title" data-i18n="r2Title">譯英我最行</h3>
+              <p class="round-fr">Maître du Chinglish !</p>
+              <p class="round-desc" data-i18n="r2Desc">英文是世界通用語言，但台灣人的創意超越了英文！神級諧音招牌與超直白影劇片名等你破解。</p>
+              <ul class="round-list">
+                <li>
+                  <span class="round-list-name" data-i18n="r2p1Name">街頭招牌台式英文</span>
+                  <span class="round-list-desc" data-i18n="r2p1Desc">拉開遮罩揭曉台灣神翻譯</span>
+                </li>
+                <li>
+                  <span class="round-list-name" data-i18n="r2p2Name">神直譯影劇猜片名</span>
+                  <span class="round-list-desc" data-i18n="r2p2Desc">3D 翻牌解鎖海報與正式片名</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Spoiler-Free Interactive Teaser Demos -->
+      <section id="teaser" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-i18n="teaserEyebrow">WARM-UP · INTERACTIVE TEASER</span>
+            <h2 class="section-title" data-i18n="teaserTitle">不暴雷・搶先試玩</h2>
+            <p class="section-desc" data-i18n="teaserDesc">三種現場互動機關縮小版體驗，現在就點點看你的語感有多強！</p>
+          </div>
+
+          <div class="teaser-callout">
+            <span class="teaser-callout-text" data-i18n="teaserNote">✓ 體驗示範題與現場正式題庫完全獨立，放心試玩不破梗！</span>
+            <div class="teaser-progress">
+              <span id="progress-label">0 / 3</span>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demos-stack">
+            <!-- Demo 1: MCQ -->
+            <article id="demo-1" class="demo-card">
+              <div class="demo-head">
+                <span class="demo-kicker" data-i18n="d1Kicker">DEMO 01 · 台語暖身選擇題</span>
+                <span id="status-1" class="demo-status" data-i18n="statusTodo">尚未體驗</span>
+              </div>
+              <h3 class="demo-prompt" data-i18n="d1Prompt">在台灣與台語裡，「土豆（thôo-tāu）」指的是哪一種食物？</h3>
+              <div class="demo-mcq-grid" id="demo-mcq-grid">
+                <button type="button" class="mcq-opt" data-idx="0">
+                  <span class="mcq-key">A</span>
+                  <span class="mcq-text">
+                    <span class="mcq-zh" data-i18n="d1Opt0">馬鈴薯</span>
+                    <span class="mcq-rom">má-lîng-tsî</span>
+                  </span>
+                  <span class="mcq-mark"></span>
+                </button>
+                <button type="button" class="mcq-opt" data-idx="1">
+                  <span class="mcq-key">B</span>
+                  <span class="mcq-text">
+                    <span class="mcq-zh" data-i18n="d1Opt1">花生</span>
+                    <span class="mcq-rom">thôo-tāu</span>
+                  </span>
+                  <span class="mcq-mark"></span>
+                </button>
+                <button type="button" class="mcq-opt" data-idx="2">
+                  <span class="mcq-key">C</span>
+                  <span class="mcq-text">
+                    <span class="mcq-zh" data-i18n="d1Opt2">芋頭</span>
+                    <span class="mcq-rom">ōo-á</span>
+                  </span>
+                  <span class="mcq-mark"></span>
+                </button>
+                <button type="button" class="mcq-opt" data-idx="3">
+                  <span class="mcq-key">D</span>
+                  <span class="mcq-text">
+                    <span class="mcq-zh" data-i18n="d1Opt3">地瓜</span>
+                    <span class="mcq-rom">han-tsî</span>
+                  </span>
+                  <span class="mcq-mark"></span>
+                </button>
+              </div>
+              <div id="explain-1" class="demo-explain is-hidden">
+                <span class="demo-explain-tag" data-i18n="explainTag">解析</span>
+                <div id="explain-1-text" data-i18n="d1Explain">在台語裡「土豆（thôo-tāu）」百分之百是指「花生」，不是馬鈴薯喔！</div>
+              </div>
+            </article>
+
+            <!-- Demo 2: Signboard Shutter Mask -->
+            <article id="demo-2" class="demo-card">
+              <div class="demo-head">
+                <span class="demo-kicker" data-i18n="d2Kicker">DEMO 02 · 招牌台式英文互動遮罩</span>
+                <span id="status-2" class="demo-status" data-i18n="statusTodo">尚未體驗</span>
+              </div>
+              <h3 class="demo-prompt" data-i18n="d2Prompt">台灣小吃攤名物「黑白切」，猜猜看菜單上的神翻譯英文是什麼？</h3>
+
+              <div class="menu-plaque-wrap">
+                <div class="menu-plaque">
+                  <div class="plaque-top">
+                    <span data-i18n="d2Stall">古早味切仔麵 · 小菜菜單</span>
+                    <span>NO. 07</span>
+                  </div>
+                  <div class="plaque-main">
+                    <span class="plaque-dish">黑白切</span>
+                    <span class="plaque-price">NT$ 60</span>
+                  </div>
+                  <div class="plaque-en-slot">
+                    <div class="plaque-en-text">Black &amp; White Cut</div>
+                    <button type="button" id="demo2-mask" class="shutter-mask" aria-label="點擊拉開遮罩揭曉答案">？？？</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="hint-2" class="hint-pill is-hidden">B _ _ _ _  &amp;  W _ _ _ _  C _ _</div>
+
+              <div class="demo-controls">
+                <button type="button" id="btn-d2-hint" class="btn btn-secondary btn-sm" data-i18n="d2HintBtn">💡 首字母提示</button>
+                <button type="button" id="btn-d2-reveal" class="btn btn-primary btn-sm" data-i18n="d2RevealBtn">拉開遮罩揭曉</button>
+              </div>
+
+              <div id="explain-2" class="demo-explain is-hidden">
+                <span class="demo-explain-tag" data-i18n="explainTag">解析</span>
+                <div data-i18n="d2Explain">「黑白切（oo-pe̍h-tshiat）」原意是台語「隨便切」，跟顏色無關，卻常被神直譯成 Black &amp; White Cut！</div>
+              </div>
+            </article>
+
+            <!-- Demo 3: Movie 3D Flip -->
+            <article id="demo-3" class="demo-card">
+              <div class="demo-head">
+                <span class="demo-kicker" data-i18n="d3Kicker">DEMO 03 · 影劇神直譯 3D 翻牌</span>
+                <span id="status-3" class="demo-status" data-i18n="statusTodo">尚未體驗</span>
+              </div>
+              <h3 class="demo-prompt" data-i18n="d3Prompt">根據這個超直白中文翻譯，猜出台灣耳熟能詳的正式片名：</h3>
+
+              <div class="demo-movie-grid">
+                <div class="demo-movie-clues">
+                  <div class="literal-title" data-i18n="d3Literal">「又快又生氣」</div>
+                  <div id="d3-en-box" class="en-clue-box is-hidden">
+                    <div class="en-clue-label">ORIGINAL ENGLISH TITLE</div>
+                    <div class="en-clue-val">Fast &amp; Furious</div>
+                  </div>
+                  <div class="demo-controls" style="justify-content:flex-start;">
+                    <button type="button" id="btn-d3-en" class="btn btn-secondary btn-sm" data-i18n="d3EnBtn">看英文原名</button>
+                    <button type="button" id="btn-d3-flip" class="btn btn-primary btn-sm" data-i18n="d3FlipBtn">翻牌揭曉片名</button>
+                  </div>
+                  <div id="explain-3" class="demo-explain is-hidden" style="width:100%;">
+                    <span class="demo-explain-tag" data-i18n="explainTag">解析</span>
+                    <div data-i18n="d3Explain">直譯是「又快又生氣」，但台灣正式片名《玩命關頭》瞬間熱血十倍，這就是翻譯的魅力！</div>
+                  </div>
+                </div>
+
+                <div class="flip-scene">
+                  <div id="d3-card" class="flip-card" role="button" tabindex="0" aria-label="點擊翻牌揭曉片名">
+                    <div class="flip-face flip-front">
+                      <div class="flip-q">?</div>
+                      <div class="flip-hint" data-i18n="d3TapHint">點擊翻牌揭曉</div>
+                    </div>
+                    <div class="flip-face flip-back">
+                      <div class="poster-art">
+                        <span class="poster-sub">OFFICIAL TITLE</span>
+                        <span class="poster-main">玩命關頭</span>
+                        <span class="poster-en">Fast &amp; Furious</span>
+                      </div>
+                      <div class="poster-caption" data-i18n="d3Caption">《玩命關頭》</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Completion Card -->
+          <div id="teaser-summary" class="teaser-summary is-hidden">
+            <h3 class="summary-title" data-i18n="summaryTitle">🎉 暖身完成！已準備好迎戰現場正式題庫</h3>
+            <p class="summary-desc" data-i18n="summaryDesc">你已經體驗完三種核心關卡機關！現場還有 22 道全新題目、倒數計時音效與台法隊伍即時記分板等著你。</p>
+            <button type="button" id="btn-share-summary" class="btn btn-gold" data-i18n="shareBtn">複製活動分享連結</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Highlights -->
+      <section id="highlights" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-i18n="hlEyebrow">WHY IT'S FUN</span>
+            <h2 class="section-title" data-i18n="hlTitle">現場體驗三大亮點</h2>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <span class="highlight-num">01</span>
+              <h3 class="highlight-title" data-i18n="hl1Title">雙語友善，台法都能玩</h3>
+              <p class="highlight-desc" data-i18n="hl1Desc">內建中／法雙語即時切換與台羅拼音標註，無論母語是中文、台語還是法文，都能一起笑到最後。</p>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-num">02</span>
+              <h3 class="highlight-title" data-i18n="hl2Title">綜藝節目級互動機關</h3>
+              <p class="highlight-desc" data-i18n="hl2Desc">動態多語代碼雨、拉開式招牌遮罩、3D 翻牌海報、逐字歌詞翻牌、倒數急促音效與冠軍彩帶全套上陣。</p>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-num">03</span>
+              <h3 class="highlight-title" data-i18n="hl3Title">零門檻、笑點密集</h3>
+              <p class="highlight-desc" data-i18n="hl3Desc">不用背艱深字典！靠生活記憶、諧音聯想與團隊腦力激盪，每一題揭曉都有「原來如此！」的驚喜。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">語言怪物 — 台法語言挑戰賽 · Défi Linguistique Taïwan–France</div>
+        <button type="button" id="btn-share-footer" class="pill-btn" data-i18n="shareBtn">複製活動分享連結</button>
+        <p class="footer-note" data-i18n="footerNote">本頁僅提供活動簡介與獨立暖身示範題，正式 22 道比賽題庫將於活動現場揭曉。</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="matrix.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
